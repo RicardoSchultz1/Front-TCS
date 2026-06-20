@@ -46,13 +46,13 @@ export default function Modal({
 
       {/* Container do Modal */}
       <div
-        className={`relative bg-[var(--branco)] text-[var(--cinzaescuro)] rounded-lg shadow-xl w-full ${width} ${className}`}
+        className={`relative bg-[var(--branco)] text-[var(--cinzaescuro)] rounded-lg shadow-xl w-full max-w-[95vw] max-h-[90vh] ${width} ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho */}
-        <div className="flex items-center justify-between p-4">
+        <div className="flex items-center justify-between gap-4 p-4 border-b border-[var(--cinzaclaro)]">
           {title && (
-            <h3 className="text-xl  text-center w-full">
+            <h3 className="text-xl font-semibold text-[var(--cinzaescuro)]">
               {title}
             </h3>
           )}
@@ -60,7 +60,8 @@ export default function Modal({
           {showCloseButton && (
             <button
               onClick={onClose}
-              className="absolute right-4 top-4 text-[var(--preto)] text-xl font-bold hover:text-[var(--phgray)] hover:cursor-pointer"
+              className="close-modal-button flex-shrink-0 text-red-600 text-xl font-bold hover:bg-red-100 rounded p-1 hover:cursor-pointer transition-colors"
+              aria-label="Fechar modal"
             >
               X
             </button>
